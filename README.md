@@ -140,6 +140,12 @@ export OPENBOT_TOKEN="your-token"
 
 ## Troubleshooting
 
+### AGY (Antigravity CLI) Users
+
+AGY 1.3.4–1.5.25 has MCP tool activation bug. Tools discovered but not callable.
+
+**Workaround:** See [AGY_WORKAROUND.md](AGY_WORKAROUND.md) for shell wrapper setup.
+
 ### "No OpenBot config found"
 
 **Local setup:**
