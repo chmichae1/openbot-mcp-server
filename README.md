@@ -7,6 +7,8 @@
 [![npm version](https://img.shields.io/npm/v/@chmichae1/openbot-mcp-server)](https://www.npmjs.com/package/@chmichae1/openbot-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+**✅ Published to npm** – Install instantly with `npx @chmichae1/openbot-mcp-server`
+
 </div>
 
 ## Why This Exists
@@ -24,6 +26,8 @@ OpenBot is powerful. MCP clients (Claude Desktop, Cursor, Cline) are everywhere.
 - SSH tunnel headaches (works local or remote)
 
 ## Quick Start
+
+**Package is live on npm.** No manual install needed—`npx` downloads automatically.
 
 ### 5-Second Setup (Local)
 
