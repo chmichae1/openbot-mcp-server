@@ -66,15 +66,6 @@ AGY agent now shells to `~/openbot-tool` instead of using MCP protocol:
 ~/openbot-tool openbot_browser.open '{"url":"https://example.com"}'
 ```
 
-## Alternative: Wait for AGY Fix
-
-Track [AGY issue #1226](https://github.com/google/antigravity-cli/issues/1226) for tool activation fix.
-
-Once fixed:
-1. Update AGY: `agy update`
-2. Re-add MCP server: `agy mcp add openbot --type stdio -- ssh user@openbot-host npx @chmichae1/openbot-mcp-server`
-3. Remove wrapper and AGENTS.md section
-
 ## Why This Happens
 
 AGY MCP client writes tool schemas during server discovery but fails to register them as callable in the agent runtime. This affects all MCP servers with many tools over SSH transport.
