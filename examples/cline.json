@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openbot": {
+      "command": "npx",
+      "args": ["@chmichae1/openbot-mcp-server"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@chmichae1/openbot-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server exposing OpenBot tools to any MCP client",
+  "type": "module",
+  "bin": {
+    "openbot-mcp-server": "./src/index.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "openbot",
+    "ai",
+    "agent",
+    "automation"
+  ],
+  "author": "chmichae1",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ]
+}
