@@ -18,16 +18,16 @@ export class MCPServer {
       try {
         const request = JSON.parse(line);
         const response = await this.handleRequest(request);
-        console.log(JSON.stringify(response));
+        process.stdout.write(JSON.stringify(response) + '\n');
       } catch (err) {
-        console.log(JSON.stringify({
+        process.stdout.write(JSON.stringify({
           jsonrpc: '2.0',
           id: null,
           error: {
             code: -32700,
             message: `Parse error: ${err.message}`
           }
-        }));
+        }) + '\n');
       }
     });
   }

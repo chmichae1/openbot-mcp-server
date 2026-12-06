@@ -19,12 +19,12 @@ async function main() {
     const config = await discoverConfig(args);
     console.error(`[openbot-mcp-server] Connected to OpenBot (${config.source}): ${config.url}`);
 
-    // Bootstrap MCP Bridge agent
-    const agentId = await bootstrapAgent(config);
-    console.error(`[openbot-mcp-server] MCP Bridge agent ready: ${agentId}`);
+    // Bootstrap: verify bridge exists
+    const bridgeId = await bootstrapAgent(config);
+    console.error(`[openbot-mcp-server] Using openbot-mcp-bridge.mjs`);
 
     // Start MCP server
-    const server = new MCPServer(config, agentId);
+    const server = new MCPServer(config, bridgeId);
     console.error('[openbot-mcp-server] MCP server started on stdio');
     server.start();
   } catch (err) {

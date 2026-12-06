@@ -1,44 +1,19 @@
-import { execFile } from 'child_process';
-import { promisify } from 'util';
-
-const execFileAsync = promisify(execFile);
+import { existsSync } from 'fs';
 
 export async function bootstrapAgent(config) {
-  // OpenBot CLI doesn't expose agent creation API
-  // Use CLI to list agents and find MCP Bridge
-  // If missing, user must create it manually
+  // Package uses existing openbot-mcp-bridge.mjs directly
+  // No agent bootstrap needed - bridge is standalone MCP server
   
-  const NODE = '/var/lib/openbot/.nvm/versions/node/v26.14.0/bin/node';
-  const CLI = '/opt/OpenBot/app/resources/cli/openbot-cli.mjs';
+  const BRIDGE = '/var/lib/openbot/openbot-mcp-bridge.mjs';
   
-  try {
-    const { stdout } = await execFileAsync(NODE, [CLI, 'list', '--json']);
-    const result = JSON.parse(stdout);
-    
-    if (!result.ok) {
-      throw new Error('Failed to list agents via CLI');
-    }
-    
-    const bridge = result.agents.find(a => a.name === 'MCP Bridge');
-    
-    if (!bridge) {
-      throw new Error(
-        'MCP Bridge agent not found.\n\n' +
-        'Create it manually:\n' +
-        '1. Open OpenBot UI\n' +
-        '2. Create new agent:\n' +
-        '   Name: MCP Bridge\n' +
-        '   Title: Executes OpenBot tools for MCP clients\n' +
-        '   Description: Internal executor for the OpenBot MCP server. ' +
-        'Receives tool call requests from external AI agents via MCP, ' +
-        'executes them through tools.openbot.tool_call, and returns JSON results.\n' +
-        '3. Enable "Local scripts" for the agent\n' +
-        '4. Restart MCP client'
-      );
-    }
-    
-    return bridge.id;
-  } catch (err) {
-    throw new Error(`Failed to bootstrap agent: ${err.message}`);
+  if (!existsSync(BRIDGE)) {
+    throw new Error(
+      'openbot-mcp-bridge.mjs not found.\n\n' +
+      'Expected at: /var/lib/openbot/openbot-mcp-bridge.mjs\n\n' +
+      'This package requires the existing OpenBot MCP bridge.\n' +
+      'If you created it earlier, verify the path matches.'
+    );
   }
+  
+  return 'bridge'; // Signal to use bridge directly
 }
