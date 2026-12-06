@@ -42,6 +42,29 @@ Restart your MCP client. Done.
 
 ### Remote OpenBot (over network)
 
+**Option 1: SSH tunnel (recommended)**
+
+For MCP client on different machine than OpenBot:
+
+```json
+{
+  "mcpServers": {
+    "openbot": {
+      "command": "ssh",
+      "args": [
+        "user@openbot-host",
+        "npx",
+        "@chmichae1/openbot-mcp-server"
+      ]
+    }
+  }
+}
+```
+
+SSH connects to OpenBot machine, runs package there with auto-discovered local config.
+
+**Option 2: Direct connection**
+
 ```json
 {
   "mcpServers": {

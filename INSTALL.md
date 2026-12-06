@@ -48,7 +48,28 @@ Description: Internal executor for the OpenBot MCP server. Receives tool call re
 }
 ```
 
-#### Remote OpenBot (over network)
+#### Remote OpenBot (different machine)
+
+**SSH tunnel (recommended):**
+
+```json
+{
+  "mcpServers": {
+    "openbot": {
+      "command": "ssh",
+      "args": [
+        "user@openbot-host",
+        "npx",
+        "@chmichae1/openbot-mcp-server"
+      ]
+    }
+  }
+}
+```
+
+Replace `user@openbot-host` with your OpenBot server SSH credentials.
+
+**Direct connection:**
 
 ```json
 {
